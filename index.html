@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>صدقة جارية</title>
+        <!-- استدعاء خط Tajawal العصري -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+        <style>
+            :root {
+                --primary: #1b3d2f; /* أخضر إسلامي داكن وفاخر */
+                --accent: #8da99d; /* أخضر حكيم ناعم للتفاصيل */
+                --gold: #c5a880; /* لون ذهبي مطفأ عصري للمسات الإسلامية */
+                --text-main: #2d3748;
+                --text-muted: #718096;
+                --text-light: #fff;
+            }
+
+            body {
+                font-family: "Tajawal", sans-serif;
+                margin: 0;
+                padding: 0;
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
+                align-items: center;
+                position: relative;
+                color: var(--text-main);
+                background-image: url("/images/kaapa.png");
+                background-size: cover;
+                background-position: center;
+                background-attachment: fixed;
+                background-repeat: no-repeat;
+            }
+
+            /* هيدر عصري ومفتوح */
+            header {
+                width: 100%;
+                max-width: 600px;
+                text-align: center;
+                padding: 50px 20px 20px 20px;
+                box-sizing: border-box;
+            }
+
+            header h1 {
+                margin: 0;
+                font-size: 1.6rem;
+                font-weight: 700;
+                color: var(--text-light);
+                position: relative;
+                display: inline-block;
+                padding-bottom: 15px;
+                backdrop-filter: blur(9px);
+            }
+
+            /* لمسة زخرفية إسلامية مودرن أسفل العنوان */
+            header h1::after {
+                content: "❖";
+                position: absolute;
+                bottom: -10px;
+                left: 0;
+                right: 0;
+                font-size: 1rem;
+                color: var(--gold);
+                text-align: center;
+            }
+
+            /* الحاوية الرئيسية */
+            .main-container {
+                flex: 1;
+                display: flex;
+                justify-content: center;
+                align-items: flex-start;
+                padding-top: 10px;
+                width: 100%;
+                padding: 20px;
+                box-sizing: border-box;
+            }
+
+            /* كارت زجاجي عصري فائق النقاء Premium Glassmorphism */
+            .card {
+                background: rgb(255 255 255 / 0%);
+                backdrop-filter: blur(9px);
+                -webkit-backdrop-filter: blur(20px);
+                padding: 50px 40px;
+                box-shadow: 0 30px 60px rgba(27, 61, 47, 0.04);
+                max-width: 550px;
+                width: 100%;
+                text-align: center;
+                min-height: 400px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                box-sizing: border-box;
+                position: relative;
+                overflow: hidden;
+            }
+
+            /* إطار داخلي زخرفي رفيع جداً يبرز الطابع الإسلامي بشكل مودرن */
+            .card::before {
+                content: "";
+                position: absolute;
+                top: 15px;
+                bottom: 15px;
+                left: 15px;
+                right: 15px;
+                border: 1px solid rgba(197, 168, 128, 0.15);
+                border-radius: 20px;
+                pointer-events: none;
+            }
+
+            .section {
+                display: none;
+                width: 100%;
+                z-index: 1;
+            }
+
+            /* أنيميشن دخول انسيابي وسلس */
+            .active {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                animation: cubic-bezier(0.25, 1, 0.5, 1) 0.8s fadeIn forwards;
+            }
+
+            .sub-title {
+                font-size: 0.9rem;
+                font-weight: 700;
+                color: var(--gold);
+                letter-spacing: 1.5px;
+                margin-bottom: 30px;
+                position: relative;
+            }
+
+            .text-content {
+                font-size: 1.4rem;
+                line-height: 2.4rem;
+                margin-bottom: 40px;
+                color: var(--text-light);
+                font-weight: 500;
+                padding: 0 15px;
+            }
+
+            /* عداد دائري بتصميم Neumorphic عصري مع تدرج إسلامي */
+            .counter-box {
+                font-size: 3.8rem;
+                font-weight: 700;
+                color: #ffffff;
+                background: linear-gradient(135deg, #1b3d2f00 0%, #2a5c47 100%);
+                width: 150px;
+                height: 150px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                border-radius: 50%;
+                box-shadow: 0 15px 35px rgba(27, 61, 47, 0.25);
+                cursor: pointer;
+                user-select: none;
+                transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            .counter-box:active {
+                transform: scale(0.9);
+                box-shadow: 0 8px 15px rgba(27, 61, 47, 0.15);
+            }
+
+            .hint-text {
+                color: var(--text-muted);
+                font-size: 0.85rem;
+                margin-top: 20px;
+            }
+
+            /* زر التنقل (السهم السفلي المودرن) */
+            .arrow-btn {
+                background: #ffffff;
+                border: 1px solid rgba(27, 61, 47, 0.1);
+                color: var(--primary);
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+                font-size: 1.5rem;
+                cursor: pointer;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+                transition: all 0.3s ease;
+            }
+
+            .arrow-btn:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 12px 24px rgba(27, 61, 47, 0.15);
+                background-color: var(--primary);
+                color: #ffffff;
+                border-color: var(--primary);
+            }
+
+            /* زر إعادة التشغيل العصري */
+            .restart-btn {
+                background: linear-gradient(135deg, #1b3d2f00 0%, #2a5c47 100%);
+                color: white;
+                border: none;
+                padding: 16px 40px;
+                font-size: 1rem;
+                font-weight: 700;
+                border-radius: 50px;
+                cursor: pointer;
+                box-shadow: 0 10px 25px rgba(27, 61, 47, 0.2);
+                transition: all 0.3s ease;
+            }
+
+            .restart-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 15px 30px rgba(27, 61, 47, 0.3);
+            }
+
+            .name {
+                display: block;
+                color: var(--primary);
+                font-weight: 700;
+                backdrop-filter: blur(9px);
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(15px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <h2 class="name">نسالكم الفاتحه</h2>
+            <h1 id="death-name">صدقة جارية على روح المرحومة <span class="name">قاسمة سعد فواز عثمان</span></h1>
+        </header>
+
+        <div class="main-container">
+            <div class="card">
+                <!-- القسم الأول: الأذكار -->
+                <div id="azkar-section" class="section active">
+                    <div class="sub-title">أذكار الصباح والمساء</div>
+                    <div class="text-content">
+                        "اللّهُ لاَ إِلَـهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ
+                        إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ."
+                    </div>
+                    <div class="text-content">
+                        "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا وَأَعُوذُ بِكَ مِن
+                        شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسَيِّئِ الْكِبَرِ رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ."
+                    </div>
+                    <div class="text-content">
+                        "اللّهُـمَّ أَنْتَ رَبِّي لاَ إِلَهَ إِلاَّ أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِن شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ."
+                    </div>
+                    <div class="text-content">بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم قُلْ هُوَ ٱللَّهُ أَحَدٌ، ٱللَّهُ ٱلصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ.</div>
+                    <div class="text-content">قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ، مِن شَرِّ مَا خَلَقَ، وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ، وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِي ٱلْعُقَدِ، وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ.</div>
+                    <button class="arrow-btn" onclick="goToTasbah()" title="الانتقال للتسابيح">←</button>
+                </div>
+
+                <!-- القسم الثاني: التسابيح والعداد التفاعلي -->
+                <div id="tasbih-section" class="section">
+                    <div class="sub-title">التسابيح والتحميد</div>
+                    <div id="tasbih-text" class="text-content">لا إله إلا الله</div>
+                    <div id="counter" class="counter-box" onclick="decrementCounter()">20</div>
+                    <p class="hint-text">اضغط على الدائرة للعد</p>
+                </div>
+
+                <!-- القسم الثالث: الدعاء للمتوفية -->
+                <div id="doa-section" class="section">
+                    <div class="sub-title">دعاء للمتوفى</div>
+                    <div id="doa-text" class="text-content">"اللهم اغفر لها وارحمها، وعافها واعفُ عنها، وأكرم نزلها، ووسع مدخلها، واغسلها بالماء والثلج والبرد، ونقها من الخطايا كما ينقى الثوب الأبيض من الدنس."</div>
+                    <button class="restart-btn" onclick="restartCycle()">البدء من جديد</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            const tasbihList = ["لا إله إلا الله", "سبحان الله وبحمده، سبحان الله العظيم", "أستغفر الله العظيم وأتوب إليه", "اللهم صلِّ وسلم على نبينا محمد", "لا حول ولا قوة إلا بالله العلي العظيم"];
+
+            let currentTasbihIndex = 0;
+            let count = 20;
+
+            function goToTasbah() {
+                document.getElementById("azkar-section").classList.remove("active");
+                document.getElementById("tasbih-section").classList.add("active");
+                loadTasbih();
+            }
+
+            function loadTasbih() {
+                if (currentTasbihIndex < tasbihList.length) {
+                    const tasbihTextEl = document.getElementById("tasbih-text");
+                    tasbihTextEl.innerText = tasbihList[currentTasbihIndex];
+
+                    count = 20;
+                    document.getElementById("counter").innerText = count;
+                } else {
+                    document.getElementById("tasbih-section").classList.remove("active");
+                    document.getElementById("doa-section").classList.add("active");
+                }
+            }
+
+            function decrementCounter() {
+                if (count > 0) {
+                    count--;
+                    document.getElementById("counter").innerText = count;
+
+                    if (count === 0) {
+                        currentTasbihIndex++;
+                        // انتقال سريع وسلس بين الأذكار
+                        setTimeout(loadTasbih, 250);
+                    }
+                }
+            }
+
+            function restartCycle() {
+                currentTasbihIndex = 0;
+                document.getElementById("doa-section").classList.remove("active");
+                document.getElementById("azkar-section").classList.add("active");
+            }
+        </script>
+    </body>
+</html>
